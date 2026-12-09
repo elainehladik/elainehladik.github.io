@@ -8,18 +8,18 @@
 <meta name="claude:search" content="A minimal personal website over a full-screen blurred film photo. One lowercase sentence introduces the person, and its underlined phrases open short notes on work, talks, writing and earlier jobs. A caption in the corner steps through a few blurred city scenes at dawn. Think personal homepage or link-in-bio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Geist:wght@300;400;500&display=swap">
 <style>
 /* VOICE quiet and personal: one sentence, then details only if you ask
    IDEA a print from her own disposable-camera roll, with the intro written over it
    PICTURE her film scans, full bleed, blurred to mood, stepped through by frame number
    COLOUR whatever the frame is; white text; a soft dark wash behind open notes
-   TYPE Inter for the sentence and notes, IBM Plex Mono only for the frame counter
+   TYPE Geist light for the sentence, Geist for the notes, IBM Plex Mono only for the frame counter
    LAYOUT sentence bottom-left, notes open under it, frame counter and links on the bottom edge; phone: sentence near the top, notes scroll */
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#111;color:#fff;font:16px/1.6 Inter,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:#111;color:#fff;font:16px/1.6 Geist,system-ui,sans-serif;overflow:hidden}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:1px solid #fff;outline-offset:4px}
 [hidden]{display:none!important}
@@ -32,14 +32,14 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 .open .wash{background:linear-gradient(to top right,rgb(0 0 0/.72),rgb(0 0 0/.45) 55%,rgb(0 0 0/.1))}
 
 .text{position:fixed;left:clamp(20px,5vw,72px);bottom:clamp(76px,10vh,110px);width:min(680px,calc(100vw - 40px));max-height:calc(100svh - 150px);overflow-y:auto;scrollbar-width:none;text-shadow:0 1px 14px rgb(0 0 0/.35)}
-.intro{font-size:clamp(24px,2.6vw,36px);line-height:1.3;letter-spacing:-.015em;margin:0;text-wrap:pretty}
+.intro{font-weight:300;font-size:clamp(24px,2.5vw,34px);line-height:1.3;letter-spacing:-.02em;margin:0;text-wrap:pretty}
 .intro a{cursor:pointer;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgb(255 255 255/.55)}
 .intro a:hover,.intro a[aria-expanded=true]{text-decoration-color:#fff}
 .intro a[aria-expanded=true]{background:rgb(255 255 255/.14);border-radius:4px;box-shadow:0 0 0 3px rgb(255 255 255/.14)}
 .note{margin-top:26px;max-width:540px;font-size:15px;line-height:1.6}
 .note p{margin:0 0 12px}
 .note .it{margin:0 0 14px}
-.note h3{font:500 15px/1.4 Inter,sans-serif;margin:0}
+.note h3{font:500 15px/1.4 Geist,sans-serif;margin:0}
 .note .it p{margin:2px 0 0;color:rgb(255 255 255/.8)}
 
 .edge{position:fixed;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(18px,3vw,32px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;text-shadow:0 1px 8px rgb(0 0 0/.45)}
