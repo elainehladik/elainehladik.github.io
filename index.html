@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elaine Hladik</title>
+<meta name="description" content="elaine hladik. building at clera in san francisco, writing about work and life, and occasionally holding a mic.">
+<meta name="claude:search" content="A minimal personal website over a full-screen blurred film photo. One lowercase sentence introduces the person, and its underlined phrases open short notes on work, talks, writing and earlier jobs. A caption in the corner steps through a few blurred city scenes at dawn. Think personal homepage or link-in-bio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500&display=swap">
+<style>
+/* VOICE quiet and personal: one sentence, then details only if you ask
+   IDEA a print from her own disposable-camera roll, with the intro written over it
+   PICTURE her film scans, full bleed, blurred to mood, stepped through by frame number
+   COLOUR whatever the frame is; white text; a soft dark wash behind open notes
+   TYPE Inter for the sentence and notes, IBM Plex Mono only for the frame counter
+   LAYOUT sentence bottom-left, notes open under it, frame counter and links on the bottom edge; phone: sentence near the top, notes scroll */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#111;color:#fff;font:16px/1.6 Inter,system-ui,sans-serif;overflow:hidden}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:1px solid #fff;outline-offset:4px}
+[hidden]{display:none!important}
+
+.photo{position:fixed;inset:0;overflow:hidden;background:#222;cursor:e-resize}
+.photo img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.photo img.on{opacity:1}
+.photo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgb(0 0 0/.4)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;pointer-events:none}
+.wash{position:fixed;inset:0;background:linear-gradient(to top right,rgb(0 0 0/.55),rgb(0 0 0/.2) 50%,transparent 75%);pointer-events:none;transition:background .4s}
+.open .wash{background:linear-gradient(to top right,rgb(0 0 0/.72),rgb(0 0 0/.45) 55%,rgb(0 0 0/.1))}
+
+.text{position:fixed;left:clamp(20px,5vw,72px);bottom:clamp(76px,10vh,110px);width:min(680px,calc(100vw - 40px));max-height:calc(100svh - 150px);overflow-y:auto;scrollbar-width:none;text-shadow:0 1px 14px rgb(0 0 0/.35)}
+.intro{font-size:clamp(24px,2.6vw,36px);line-height:1.3;letter-spacing:-.015em;margin:0;text-wrap:pretty}
+.intro a{cursor:pointer;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgb(255 255 255/.55)}
+.intro a:hover,.intro a[aria-expanded=true]{text-decoration-color:#fff}
+.intro a[aria-expanded=true]{background:rgb(255 255 255/.14);border-radius:4px;box-shadow:0 0 0 3px rgb(255 255 255/.14)}
+.note{margin-top:26px;max-width:540px;font-size:15px;line-height:1.6}
+.note p{margin:0 0 12px}
+.note .it{margin:0 0 14px}
+.note h3{font:500 15px/1.4 Inter,sans-serif;margin:0}
+.note .it p{margin:2px 0 0;color:rgb(255 255 255/.8)}
+
+.edge{position:fixed;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(18px,3vw,32px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;text-shadow:0 1px 8px rgb(0 0 0/.45)}
+.frame{all:unset;cursor:pointer;font:400 12px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;padding:10px 0;color:rgb(255 255 255/.85)}
+.frame:hover{color:#fff}
+.links{display:flex;gap:22px}
+.links a{padding:8px 0}
+
+@media(max-width:600px){
+.text{top:72px;bottom:auto;max-height:calc(100svh - 140px)}
+.wash{background:rgb(0 0 0/.35)}
+.open .wash{background:rgb(0 0 0/.6)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="photo" title="Next frame">
+    <img src="img/sf.jpg" alt="" data-frame="sunrise, san francisco">
+    <img src="img/nyc.jpg" alt="" data-frame="first light, new york">
+    <img src="img/fog.jpg" alt="" data-frame="fog over the bay">
+    <img src="img/dawn.jpg" alt="" data-frame="first light, pacific">
+  </div>
+  <div class="wash"></div>
+
+  <div class="text">
+    <p class="intro">i'm elaine. <a href="#n-work" role="button" aria-expanded="false" aria-controls="n-work">building at clera</a> in san francisco, <a href="#n-writing" role="button" aria-expanded="false" aria-controls="n-writing">writing about work and life</a>, and <a href="#n-talks" role="button" aria-expanded="false" aria-controls="n-talks">occasionally holding a mic</a>. before this, <a href="#n-before" role="button" aria-expanded="false" aria-controls="n-before">a few other startups</a>.</p>
+
+    <div class="note" id="n-work" hidden>
+      <div class="it"><h3>go-to-market</h3><p>branding, positioning, pricing and launches for clera's hiring marketplace.</p></div>
+      <div class="it"><h3>product</h3><p>i lead product, from first idea to launch.</p></div>
+      <div class="it"><h3>us launch</h3><p>bringing clera to the us, starting with san francisco and new york.</p></div>
+      <div class="it"><h3>partnerships</h3><p>vcs, accelerators, ai labs and recruiting partners.</p></div>
+      <div class="it"><h3>events</h3><p>poker nights and founder mingles in sf that turned into a community.</p></div>
+      <div class="it"><h3>gtm engineering</h3><p>sales processes and the infra behind them.</p></div>
+    </div>
+
+    <div class="note" id="n-writing" hidden>
+      <div class="it"><h3><a href="https://substack.com/@byelli">the read</a></h3><p>my substack.</p></div>
+      <div class="it"><h3><a href="https://www.getclera.com/blog/moving-to-san-francisco-as-a-founder">moving to san francisco as a founder</a></h3><p>a guide for the clera blog.</p></div>
+    </div>
+
+    <div class="note" id="n-talks" hidden>
+      <div class="it"><h3><a href="https://open.spotify.com/episode/0iqDjGGz7OSxAnxtI2Qskx">startup insider podcast</a></h3><p>what a chief of staff actually does.</p></div>
+      <div class="it"><h3>shipping code without being an engineer</h3></div>
+      <div class="it"><h3>launching in a new country</h3></div>
+      <div class="it"><h3>testing growth advice before you follow it</h3></div>
+      <p>always up for events and podcasts. <a href="https://www.linkedin.com/in/elaine-hladik">say hi on linkedin</a>.</p>
+    </div>
+
+    <div class="note" id="n-before" hidden>
+      <p>chief of staff and then growth at sastrify (acq. by deel). before that a bit of vc, fintech, legaltech and pharma. studied in germany and the uk.</p>
+    </div>
+  </div>
+
+  <div class="edge">
+    <button class="frame" type="button" aria-label="Next photo">sunrise, san francisco &rarr;</button>
+    <div class="links"><a href="https://substack.com/@byelli">Substack</a><a href="https://www.linkedin.com/in/elaine-hladik">LinkedIn</a></div>
+  </div>
+</main>
+
+<script>
+{
+  const imgs = [...document.querySelectorAll(".photo img")];
+  const frame = document.querySelector(".frame");
+  let i = 0;
+  const showFrame = () => {
+    imgs.forEach((im, n) => im.classList.toggle("on", n === i));
+    frame.textContent = `${imgs[i].dataset.frame} →`;
+  };
+  const next = () => { i = (i + 1) % imgs.length; showFrame(); };
+  showFrame();
+  frame.addEventListener("click", next);
+  document.querySelector(".photo").addEventListener("click", next);
+
+  const main = document.querySelector("main");
+  const buttons = [...document.querySelectorAll(".intro a")];
+  buttons.forEach(b => b.addEventListener("click", e => {
+    e.preventDefault();
+    const opening = b.getAttribute("aria-expanded") !== "true";
+    buttons.forEach(o => {
+      const on = o === b && opening;
+      o.setAttribute("aria-expanded", String(on));
+      document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
+    });
+    main.classList.toggle("open", opening);
+  }));
+}
+</script>
+</body>
+</html>
