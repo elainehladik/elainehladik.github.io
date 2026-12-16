@@ -22,18 +22,11 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .gl .poster{display:none}
 .haze{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 60%,#f6d9cf,#c8a6b4 55%,#6d5a7c)}
-.wash{position:fixed;inset:0;pointer-events:none;background:linear-gradient(to top right,rgb(5 5 14/.72),rgb(5 5 14/.3) 42%,transparent 65%);transition:opacity 1s ease}
-.wash.r{background:linear-gradient(to top left,rgb(5 5 14/.72),rgb(5 5 14/.3) 42%,transparent 65%);opacity:0}
-html[data-side=r] .wash.l{opacity:0}
-html[data-side=r] .wash.r{opacity:1}
-html{touch-action:pan-y}
-html.dragging,html.dragging *{cursor:grabbing!important;user-select:none}
+.wash{position:fixed;inset:0;pointer-events:none;background:linear-gradient(to top right,rgb(5 5 14/.72),rgb(5 5 14/.3) 42%,transparent 65%)}
 .grain{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgb(0 0 0/.55)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
 
 main{position:relative}
 section{min-height:100svh;display:flex;align-items:flex-end;padding:96px clamp(20px,5vw,72px) clamp(96px,13vh,140px)}
-section[data-side=r]{justify-content:flex-end}
-section{overflow-x:clip}
 .box{width:min(560px,100%);text-shadow:0 1px 16px rgb(0 0 0/.5)}
 h1,.box>.h1{color:#fff;font-weight:300;font-size:clamp(34px,3.6vw,56px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
 .intro{font-weight:300;font-size:clamp(20px,1.7vw,26px);line-height:1.4;letter-spacing:-.02em;margin:0;text-wrap:pretty}
@@ -49,10 +42,7 @@ h2 .w>span{display:inline-block}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
 
 .edge{position:fixed;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(18px,3vw,32px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;text-shadow:0 1px 8px rgb(0 0 0/.5);z-index:2}
-.where,.hint{font:400 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:rgb(255 255 255/.5)}
-.hint{color:rgb(255 255 255/.32);transition:opacity 1.2s ease;display:none}
-.gl .hint{display:inline}
-.hint.gone{opacity:0}
+.where{font:400 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:rgb(255 255 255/.5)}
 .links{display:flex;gap:22px}
 .links a{padding:10px 0}
 .bar{position:fixed;left:0;top:0;height:1px;width:100%;background:rgb(255 255 255/.7);transform-origin:0 0;transform:scaleX(0);z-index:2}
@@ -61,33 +51,26 @@ h2 .w>span{display:inline-block}
 section{align-items:flex-start;padding-top:72px}
 .cols{grid-template-columns:minmax(0,1fr)}
 .wash{background:linear-gradient(to bottom,rgb(5 5 14/.8),rgb(5 5 14/.45) 50%,transparent 75%)}
-.edge>div{max-width:50vw}
-.where{display:block;line-height:1.4}
-section[data-side=r]{justify-content:flex-start}
-.wash.r{display:none}
-html[data-side=r] .wash.l{opacity:1}
-.gl .hint{display:block;margin-top:6px}
+.where{max-width:46vw;line-height:1.4}
 }
-@media(prefers-reduced-motion:reduce){.gl .hint{display:none}}
 </style>
 </head>
 <body>
 <div class="poster" aria-hidden="true"></div>
 <div class="haze" aria-hidden="true"></div>
-<div class="wash l" aria-hidden="true"></div>
-<div class="wash r" aria-hidden="true"></div>
+<div class="wash" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="bar" aria-hidden="true"></div>
 
 <main>
-  <section id="hello" data-side="l" data-where="37.77° n · sunrise, san francisco">
+  <section id="hello" data-where="37.77° n · sunrise, san francisco">
     <div class="box">
       <h1>hi, i'm elaine.</h1>
       <p class="intro"><a href="#work">building at clera</a> in san francisco, <a href="#writing">writing about work and life</a>, and <a href="#talks">occasionally holding a mic</a>. before this, <a href="#before">a few other startups</a>.</p>
     </div>
   </section>
 
-  <section id="work" data-side="r" data-where="37.79° n · downtown san francisco">
+  <section id="work" data-where="37.79° n · downtown san francisco">
     <div class="box">
       <h2 data-split>building at clera</h2>
       <div class="cols">
@@ -101,7 +84,7 @@ html[data-side=r] .wash.l{opacity:1}
     </div>
   </section>
 
-  <section id="writing" data-side="l" data-where="37.82° n · over the golden gate">
+  <section id="writing" data-where="37.82° n · over the golden gate">
     <div class="box">
       <h2 data-split>writing about work and life</h2>
       <div class="it"><h3><a href="https://substack.com/@byelli">the read</a></h3><p>my substack.</p></div>
@@ -109,7 +92,7 @@ html[data-side=r] .wash.l{opacity:1}
     </div>
   </section>
 
-  <section id="talks" data-side="r" data-where="40.71° n · coming in over the hudson">
+  <section id="talks" data-where="40.71° n · coming in over the hudson">
     <div class="box">
       <h2 data-split>occasionally holding a mic</h2>
       <div class="it"><h3><a href="https://open.spotify.com/episode/0iqDjGGz7OSxAnxtI2Qskx">startup insider podcast</a></h3><p>what a chief of staff actually does.</p></div>
@@ -120,13 +103,13 @@ html[data-side=r] .wash.l{opacity:1}
     </div>
   </section>
 
-  <section id="before" data-side="l" data-where="40.75° n · first light, new york">
+  <section id="before" data-where="40.75° n · first light, new york">
     <div class="box">
       <h2 data-split>before this</h2>
       <p>chief of staff and then growth at sastrify (acq. by deel). before that a bit of vc, fintech, legaltech and pharma. studied in germany and the uk.</p>
     </div>
   </section>
-  <section class="again" data-side="l" data-where="37.77° n · sunrise, san francisco" aria-hidden="true" inert>
+  <section class="again" data-where="37.77° n · sunrise, san francisco" aria-hidden="true" inert>
     <div class="box">
       <p class="h1">hi, i'm elaine.</p>
       <p class="intro"><a href="#work">building at clera</a> in san francisco, <a href="#writing">writing about work and life</a>, and <a href="#talks">occasionally holding a mic</a>. before this, <a href="#before">a few other startups</a>.</p>
@@ -135,7 +118,7 @@ html[data-side=r] .wash.l{opacity:1}
 </main>
 
 <nav class="edge" aria-label="Elsewhere">
-  <div><span class="where" aria-live="polite">37.77° n · sunrise, san francisco</span><span class="hint" aria-hidden="true"> · drag to look around</span></div>
+  <span class="where" aria-live="polite">37.77° n · sunrise, san francisco</span>
   <div class="links"><a href="https://substack.com/@byelli">Substack</a><a href="https://www.linkedin.com/in/elaine-hladik">LinkedIn</a><a href="https://github.com/elainehladik">GitHub</a></div>
 </nav>
 
@@ -147,32 +130,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 {
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const where = document.querySelector(".where");
-const state = { p: 0, target: 0, mx: 0, my: 0, yaw: 0, pitch: 0, ty: 0, tp: 0 };
+const state = { p: 0, target: 0, mx: 0, my: 0 };
 if (window.gsap) gsap.registerPlugin(ScrollTrigger);
-
-const qT = parseFloat(new URLSearchParams(location.search).get("t"));
-const hourIn = tz => {
-  if (!isNaN(qT)) return (qT + (tz === "America/New_York" ? 3 : 0)) % 24;
-  const v = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
-  return +v.hour + v.minute / 60;
-};
-const moodAt = h => h < 5 || h >= 20.5 ? "night" : h < 8 ? "dawn" : h < 17 ? "day" : "dusk";
-const WORDS = { night: ["night", "night"], dawn: ["sunrise", "first light"], day: ["daylight", "daylight"], dusk: ["golden hour", "golden hour"] };
-const PAL = {
-  night: [["#04050d", "#1c1f3d", "#8a90c8", "#0d0e1f"], ["#05060f", "#20223f", "#9aa0d0", "#0e0f20"]],
-  dawn: [["#10152e", "#c97c74", "#ffcfa4", "#4a3346"], ["#151c3a", "#d39274", "#ffdcae", "#4d3648"]],
-  day: [["#22406b", "#8fa9c2", "#fff2d8", "#405673"], ["#25456f", "#98b0c6", "#fff4dc", "#44597a"]],
-  dusk: [["#141433", "#e3895c", "#ffc27a", "#56344a"], ["#17163a", "#de7f5c", "#ffbb7e", "#53324a"]],
-};
-const STARS = { night: 1, dawn: 0.2, day: 0, dusk: 0.25 }, LIT = { night: 1.35, dawn: 1, day: 0.5, dusk: 1.1 };
-let moods;
-const setMoods = () => {
-  moods = [moodAt(hourIn("America/Los_Angeles")), moodAt(hourIn("America/New_York"))];
-  document.querySelectorAll("#hello,.again").forEach(s => { s.dataset.where = `37.77° n · ${WORDS[moods[0]][0]}, san francisco`; });
-  document.querySelector("#before").dataset.where = `40.75° n · ${WORDS[moods[1]][1]}, new york`;
-};
-setMoods();
-where.textContent = document.querySelector("#hello").dataset.where;
 
 let rng = 7;
 const rand = () => { rng = (rng * 16807) % 2147483647; return rng / 2147483647; };
@@ -259,23 +218,18 @@ if (renderer) {
   sfG.add(new THREE.Points(lineGeo(lights.slice(0, cut[2])), lightMat)); nyG.add(new THREE.Points(lineGeo(lights.slice(cut[2])), lightMat));
   const cloud = []; for (let i = 0; i < 900; i++) cloud.push(between(-500, 500), between(150, 270), between(-760, -1360));
   scene.add(new THREE.Points(lineGeo(cloud), new THREE.PointsMaterial({ color: 0xffe2e6, size: 70, map: dot, transparent: true, opacity: 0.06, depthWrite: false })));
-  const star = []; for (let i = 0; i < 700; i++) { const a = rand() * Math.PI * 2, y = between(0.05, 1), r = Math.sqrt(1 - y * y); star.push(Math.cos(a) * r * 5000, y * 5000, Math.sin(a) * r * 5000 - 1000); }
-  const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false, fog: false });
-  scene.add(new THREE.Points(lineGeo(star), starMat));
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshBasicMaterial({ color: 0x0d0d1a })); ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.5, -1000); scene.add(ground);
   const grid = new THREE.GridHelper(5000, 250, 0x6c6a90, 0x3a3956); grid.position.set(0, 0, -1000); grid.material.transparent = true; grid.material.opacity = 0.5; scene.add(grid);
 
   const legs = [[
     [0, [0, 6, 150], [0, 95, -120]],
-    [0.1, [14, 20, 10], [-70, 120, -200]],
-    [0.2, [-50, 40, -150], [-60, 150, -330]],
-    [0.27, [-70, 55, -340], [10, 90, -560]],
-    [0.34, [-40, 70, -520], [60, 70, -760]],
-    [0.4, [30, 120, -700], [60, 140, -1000]],
-    [0.5, [60, 230, -1060], [-40, 190, -1400]],
-    [0.6, [-40, 170, -1320], [-60, 70, -1700]],
-    [0.7, [-60, 44, -1540], [30, 200, -1720]],
-    [0.8, [12, 6, -1600], [40, 300, -1760]],
+    [0.2, [-22, 34, -110], [24, 150, -260]],
+    [0.34, [0, 66, -520], [0, 64, -760]],
+    [0.4, [0, 120, -700], [0, 140, -1000]],
+    [0.5, [0, 230, -1060], [0, 190, -1400]],
+    [0.6, [30, 170, -1320], [0, 70, -1700]],
+    [0.7, [40, 44, -1560], [0, 200, -1720]],
+    [0.8, [12, 6, -1600], [-20, 300, -1760]],
     [0.86, [0, 140, -1700], [0, 320, -2300]],
     [0.92, [0, 330, -2000], [0, 360, -2700]],
   ], [
@@ -288,29 +242,14 @@ if (renderer) {
     look: new THREE.CatmullRomCurve3(keys.map(k => new THREE.Vector3(...k[2])), false, "centripetal"),
   }));
   const along = (leg, p) => { const k = leg.keys; for (let i = 1; i < k.length; i++) if (p <= k[i][0]) { const t = (p - k[i - 1][0]) / (k[i][0] - k[i - 1][0]); return (i - 1 + t) / (k.length - 1); } return 1; };
-  const N = 460, rollT = new Float32Array(N + 1);
-  {
-    const yawAt = p => { const t = along(legs[0], p), a = legs[0].pos.getPoint(t), b = legs[0].look.getPoint(t); return Math.atan2(b.x - a.x, a.z - b.z); };
-    const e = 0.012;
-    for (let i = 0; i <= N; i++) { const p = i / N * 0.92, lo = Math.max(0, p - e), hi = Math.min(0.92, p + e); rollT[i] = -(yawAt(hi) - yawAt(lo)) / (hi - lo); }
-    for (let pass = 0; pass < 3; pass++) { const c = rollT.slice(); for (let i = 0; i <= N; i++) { let s = 0, n = 0; for (let j = -6; j <= 6; j++) { const k = i + j; if (k >= 0 && k <= N) { s += c[k]; n++; } } rollT[i] = s / n; } }
-    let m = 0; rollT.forEach(v => { m = Math.max(m, Math.abs(v)); });
-    for (let i = 0; i <= N; i++) { const p = i / N * 0.92; rollT[i] = rollT[i] / m * 0.24 * Math.max(0, Math.min(1, p / 0.05, (0.92 - p) / 0.06)); }
-  }
-  const rollAt = p => { if (p >= 0.92) return 0; const f = p / 0.92 * N, i = Math.floor(f); return rollT[i] + (rollT[Math.min(N, i + 1)] - rollT[i]) * (f - i); };
   const haze = document.querySelector(".haze");
-  let skies;
-  const buildSkies = () => {
-    const C = h => new THREE.Color(h), s = PAL[moods[0]][0], n = PAL[moods[1]][1];
-    const sf = [...s.map(C), STARS[moods[0]], LIT[moods[0]]], ny = [...n.map(C), STARS[moods[1]], LIT[moods[1]]];
-    const lift = ["#0c1030", "#7a5e8c", "#f0b0a8", "#35294a"];
-    const mid = sf.map((v, i) => i < 4 ? v.clone().lerp(ny[i], 0.5).lerp(C(lift[i]), 0.3) : (v + ny[i]) / 2);
-    skies = [[0, ...sf], [0.44, ...mid], [0.8, ...ny], [1, ...sf]];
-    haze.style.background = `radial-gradient(ellipse at 50% 60%,${s[2]},${s[1]} 55%,${s[3]})`;
-  };
-  buildSkies();
-  const lerp = (a, b, k) => a + (b - a) * k;
-  const tmp = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3();
+  const skies = [
+    [0, "#10152e", "#c97c74", "#ffcfa4", "#4a3346"],
+    [0.44, "#0c1030", "#7a5e8c", "#f0b0a8", "#35294a"],
+    [0.8, "#151c3a", "#d39274", "#ffdcae", "#4d3648"],
+    [1, "#10152e", "#c97c74", "#ffcfa4", "#4a3346"],
+  ].map(([p, ...c]) => [p, ...c.map(h => new THREE.Color(h))]);
+  const tmp = new THREE.Color();
   const look = new THREE.Vector3();
   const frame = () => {
     const p = state.p;
@@ -319,17 +258,13 @@ if (renderer) {
     camera.position.copy(leg.pos.getPoint(t));
     look.copy(leg.look.getPoint(t));
     camera.position.x += state.mx * 8; camera.position.y += state.my * -5;
-    if (state.yaw || state.pitch) { dir.subVectors(look, camera.position).applyAxisAngle(UP, state.yaw); dir.y += state.pitch * dir.length(); look.addVectors(camera.position, dir); }
     camera.lookAt(look);
-    camera.rotateZ(rollAt(p));
     haze.style.opacity = Math.max(0, 1 - Math.abs(p - 0.92) / 0.05).toFixed(3);
     let i = 1; while (i < skies.length - 1 && p > skies[i][0]) i++;
     const a = skies[i - 1], b = skies[i];
     const k = Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0])));
     skyU.top.value.copy(a[1]).lerp(b[1], k); skyU.horizon.value.copy(a[2]).lerp(b[2], k); skyU.glow.value.copy(a[3]).lerp(b[3], k);
     scene.fog.color.copy(tmp.copy(a[4]).lerp(b[4], k));
-    starMat.opacity = lerp(a[5], b[5], k);
-    const lit = lerp(a[6], b[6], k); lightMat.size = 1.9 * Math.min(1.1, lit); lightMat.opacity = Math.min(1, lit);
     sfG.visible = p < 0.5 || p > 0.92; nyG.visible = p > 0.24 && p < 0.92;
     renderer.render(scene, camera);
   };
@@ -340,40 +275,11 @@ if (renderer) {
     let mx = 0, my = 0;
     addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } }, { passive: true });
     addEventListener("blur", () => { mx = my = 0; });
-    const clamp = (v, a) => Math.max(-a, Math.min(a, v));
-    const hint = document.querySelector(".hint");
-    if (matchMedia("(pointer: coarse)").matches) hint.textContent = "swipe sideways to look around";
-    let drag = null, wheelT = 0;
-    const grab = () => { document.documentElement.classList.add("dragging"); hint.classList.add("gone"); };
-    addEventListener("pointerdown", e => {
-      if (e.button !== 0 || e.target.closest("a,button")) return;
-      if (e.pointerType === "mouse") { if (e.target.closest(".box")) return; e.preventDefault(); }
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: state.ty, pitch: state.tp, on: false, mouse: e.pointerType === "mouse" };
-    });
-    addEventListener("pointermove", e => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!drag.on) { if (Math.hypot(dx, dy) < 6) return; if (!drag.mouse && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } drag.on = true; grab(); }
-      state.ty = clamp(drag.yaw + dx / innerWidth * 2.4, 1.1);
-      if (drag.mouse) state.tp = clamp(drag.pitch + dy / innerHeight * 0.9, 0.35);
-    }, { passive: true });
-    const release = () => { if (drag && drag.on) { state.ty = state.tp = 0; addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true }); setTimeout(() => document.documentElement.classList.remove("dragging"), 0); } drag = null; };
-    addEventListener("pointerup", release); addEventListener("pointercancel", release);
-    addEventListener("wheel", e => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return;
-      state.ty = clamp(state.ty - e.deltaX * 0.003, 1.1); hint.classList.add("gone");
-      clearTimeout(wheelT); wheelT = setTimeout(() => { state.ty = 0; }, 700);
-    }, { passive: true });
     const tick = () => {
       state.p += (state.target - state.p) * 0.08;
       state.mx += (mx - state.mx) * 0.05; state.my += (my - state.my) * 0.05;
-      const held = drag && drag.on, ease = held ? 0.2 : 0.035;
-      state.yaw += (state.ty - state.yaw) * ease; state.pitch += (state.tp - state.pitch) * ease;
-      if (Math.abs(state.yaw) < 1e-4 && !state.ty) state.yaw = 0;
-      if (Math.abs(state.pitch) < 1e-4 && !state.tp) state.pitch = 0;
       frame();
     };
-    setInterval(() => { setMoods(); buildSkies(); const s = document.querySelector("section[data-active]"); if (s) where.textContent = s.dataset.where; }, 300000);
     const run = () => renderer.setAnimationLoop(document.hidden ? null : tick);
     document.addEventListener("visibilitychange", run); run();
   }
@@ -381,10 +287,7 @@ if (renderer) {
 }
 
 const sections = [...document.querySelectorAll("section")];
-const setWhere = s => {
-  where.textContent = s.dataset.where; document.documentElement.dataset.side = s.dataset.side;
-  sections.forEach(x => x.toggleAttribute("data-active", x === s));
-};
+const setWhere = s => { where.textContent = s.dataset.where; };
 const bar = document.querySelector(".bar");
 let lenis = null;
 const progress = () => {
@@ -411,10 +314,8 @@ if (window.gsap && !reduce) {
   });
   sections.slice(1, -1).forEach(s => {
     const words = s.querySelectorAll("h2 .w>span"), rest = s.querySelectorAll(".it,.box>p");
-    const shift = (s.dataset.side === "r" ? 1 : -1) * (innerWidth < 600 ? 40 : 110);
     gsap.timeline({ scrollTrigger: { trigger: s, start: "top 72%", toggleActions: "play none none reverse" } })
-      .from(s.querySelector(".box"), { x: shift, duration: 1.3, ease: "expo.out" }, 0)
-      .from(words, { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.05)
+      .from(words, { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.07 })
       .from(rest, { y: 16, opacity: 0, duration: 0.7, ease: "power2.out", stagger: 0.05 }, "-=0.55");
   });
   gsap.from("#hello h1, #hello .intro", { y: 18, opacity: 0, duration: 1.2, ease: "power3.out", delay: 0.2 });
