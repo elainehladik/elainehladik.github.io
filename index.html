@@ -30,7 +30,6 @@ section{min-height:100svh;display:flex;align-items:flex-end;padding:96px clamp(2
 .intro{font-weight:300;font-size:clamp(20px,1.7vw,26px);line-height:1.4;letter-spacing:-.02em;margin:0;text-wrap:pretty}
 .intro a{text-decoration-color:rgb(255 255 255/.5)}
 .intro a:hover{text-decoration-color:#fff}
-.hint{margin-top:26px;font:400 12px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:rgb(255 255 255/.6)}
 h2{font-weight:300;font-size:clamp(30px,3.4vw,52px);line-height:1.05;letter-spacing:-.035em;margin:0 0 26px}
 h2 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
 h2 .w>span{display:inline-block}
@@ -64,7 +63,6 @@ section{align-items:flex-start;padding-top:72px}
   <section id="hello" data-where="37.77° n · sunrise, san francisco">
     <div class="box">
       <p class="intro">i'm elaine. <a href="#work">building at clera</a> in san francisco, <a href="#writing">writing about work and life</a>, and <a href="#talks">occasionally holding a mic</a>. before this, <a href="#before">a few other startups</a>.</p>
-      <p class="hint">scroll to fly to new york ↓</p>
     </div>
   </section>
 
@@ -288,8 +286,7 @@ if (window.gsap && !reduce) {
       .from(words, { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.07 })
       .from(rest, { y: 16, opacity: 0, duration: 0.7, ease: "power2.out", stagger: 0.05 }, "-=0.55");
   });
-  gsap.from(".intro, .hint", { y: 18, opacity: 0, duration: 1.2, ease: "power3.out", stagger: 0.15, delay: 0.2 });
-  gsap.to(".hint", { opacity: 0, scrollTrigger: { trigger: "#hello", start: "top top", end: "20% top", scrub: true } });
+  gsap.from(".intro", { y: 18, opacity: 0, duration: 1.2, ease: "power3.out", delay: 0.2 });
 }
 if (window.ScrollTrigger) sections.forEach(s => ScrollTrigger.create({ trigger: s, start: "top 55%", end: "bottom 55%", onToggle: self => self.isActive && setWhere(s) }));
 addEventListener("scroll", progress, { passive: true }); progress();
