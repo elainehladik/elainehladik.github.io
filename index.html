@@ -23,7 +23,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .gl .poster{display:none}
 .haze{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 60%,#f6d9cf,#c8a6b4 55%,#6d5a7c)}
 .wash{position:fixed;inset:0;pointer-events:none;background:linear-gradient(to top right,rgb(5 5 14/.72),rgb(5 5 14/.3) 42%,transparent 65%)}
-html.day .grain{opacity:.45}
 .grain{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgb(0 0 0/.55)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
 
 main{position:relative}
@@ -140,20 +139,19 @@ const hourIn = tz => {
   const v = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
   return +v.hour + v.minute / 60;
 };
-const moodAt = h => h < 5 || h >= 20.5 ? "night" : h < 8 ? "dawn" : h < 17 ? "day" : "dusk";
+const moodAt = h => h < 5 || h >= 20.5 ? "night" : h < 9 ? "dawn" : h < 17 ? "day" : "dusk";
 const WORDS = { night: ["night", "night"], dawn: ["sunrise", "first light"], day: ["daylight", "daylight"], dusk: ["golden hour", "golden hour"] };
-const DARK = ["#0d0d1a", "#e6e8ff", "#ffb08f"], DAY = ["#9db2c6", "#1f2c48", "#c24e28"];
+const DARK = ["#0d0d1a", "#e6e8ff", "#ffb08f"];
 const PAL = {
   night: [["#04050d", "#1c1f3d", "#8a90c8", "#0d0e1f", ...DARK], ["#05060f", "#20223f", "#9aa0d0", "#0e0f20", ...DARK]],
   dawn: [["#10152e", "#c97c74", "#ffcfa4", "#4a3346", ...DARK], ["#151c3a", "#d39274", "#ffdcae", "#4d3648", ...DARK]],
-  day: [["#5b97d4", "#d6e5f0", "#fffaf0", "#b3c8da", ...DAY], ["#5f9bd6", "#dbe8f2", "#fffaf2", "#b7cbdc", ...DAY]],
-  dusk: [["#141433", "#e3895c", "#ffc27a", "#56344a", ...DARK], ["#17163a", "#de7f5c", "#ffbb7e", "#53324a", ...DARK]],
+  day: [["#3c5a86", "#e8c6b2", "#fff1dc", "#6b6f8c", ...DARK], ["#3f5e8a", "#ecccb8", "#fff3e0", "#6e7290", ...DARK]],
+  dusk: [["#3a2d6a", "#d98fb6", "#ffc070", "#6a4a80", ...DARK], ["#3d306e", "#d68ab4", "#ffbc74", "#68487e", ...DARK]],
 };
-const STARS = { night: 1, dawn: 0.2, day: 0, dusk: 0.25 }, LIT = { night: 1.35, dawn: 1, day: 0.15, dusk: 1.1 }, LINE = { night: 0.38, dawn: 0.38, day: 0.62, dusk: 0.38 };
+const STARS = { night: 1, dawn: 0.2, day: 0, dusk: 0.25 }, LIT = { night: 1.35, dawn: 1, day: 0.7, dusk: 1.1 }, LINE = { night: 0.38, dawn: 0.38, day: 0.42, dusk: 0.38 };
 let moods;
 const setMoods = () => {
   moods = [moodAt(hourIn("America/Los_Angeles")), moodAt(hourIn("America/New_York"))];
-  document.documentElement.classList.toggle("day", moods[0] === "day");
   document.querySelectorAll("#hello,.again").forEach(s => { s.dataset.where = `37.77° n · ${WORDS[moods[0]][0]}, san francisco`; });
   document.querySelector("#before").dataset.where = `40.75° n · ${WORDS[moods[1]][1]}, new york`;
 };
